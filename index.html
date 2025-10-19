@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Counter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
+
+  <div class="bg-white/80 backdrop-blur-lg p-8 rounded-2xl shadow-lg w-96">
+    <h2 class="text-2xl font-bold text-gray-800 text-center mb-5">Message Box</h2>
+
+    <!-- Text Area -->
+    <textarea id="messageBox" 
+      class="w-full h-32 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+      placeholder="Type your message..."
+      maxlength="200"></textarea>
+
+    <!-- Character Counter -->
+    <div class="flex justify-between items-center mt-2">
+      <p id="charCount" class="text-sm text-green-700 font-bold ">0 / 200 characters</p>
+      <p id="warning" class="text-sm text-red-600 font-semibold hidden">⚠️ Limit reached!</p>
+    </div>
+  </div>
+
+  <script>
+    const textArea = document.getElementById('messageBox');
+    const charCount = document.getElementById('charCount');
+    const warning = document.getElementById('warning');
+    const maxChars = 200;
+
+    textArea.addEventListener('input', () => {
+      let currentLength = textArea.value.length;
+      
+      // Update counter
+      const remaining = maxChars - currentLength;
+      charCount.textContent = `${currentLength} / ${maxChars} characters (${remaining} remaining)`;
+
+      // warning
+      if (currentLength >= maxChars) {
+        warning.classList.remove('hidden');
+      } else {
+        warning.classList.add('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>
